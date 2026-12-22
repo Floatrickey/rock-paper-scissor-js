@@ -1,1 +1,1 @@
-# rock-paper-scissor-js
+# cuma nyoba rock paper scissor
