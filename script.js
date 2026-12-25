@@ -17,6 +17,27 @@ const pemenangJudulEl = document.getElementById("pemenang-judul");
 const pemenangDetailEl = document.getElementById("pemenang-detail");
 const choiceButtons = document.querySelectorAll(".choice-btn");
 const resetBtn = document.getElementById("reset-btn");
+const themeToggle = document.getElementById("theme-toggle");
+const THEME_STORAGE_KEY = "gbk-theme";
+
+function applyTheme(theme) {
+  const activeTheme = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = activeTheme;
+  if (themeToggle) {
+    themeToggle.checked = activeTheme === "dark";
+  }
+}
+
+function initTheme() {
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  } catch {
+    savedTheme = null;
+  }
+
+  applyTheme(savedTheme === "light" ? "light" : "dark");
+}
 
 function getComputerChoice() {
   const index = Math.floor(Math.random() * PILIHAN.length);
@@ -158,3 +179,17 @@ choiceButtons.forEach((button) => {
 });
 
 resetBtn.addEventListener("click", resetGame);
+
+if (themeToggle) {
+  themeToggle.addEventListener("change", () => {
+    const nextTheme = themeToggle.checked ? "dark" : "light";
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // Abaikan jika penyimpanan browser diblokir.
+    }
+  });
+}
+
+initTheme();
